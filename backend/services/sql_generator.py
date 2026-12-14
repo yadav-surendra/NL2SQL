@@ -90,14 +90,19 @@ DATABASE SCHEMA:
 USER QUESTION:
 {question}
 
+
 RULES:
 1. Generate PostgreSQL-compatible SQL only.
 2. Use only tables and columns in the supplied schema.
 3. Use correct JOIN conditions based on foreign keys.
 4. Never invent table or column names.
 5. Generate only read-only SELECT queries or SELECT-based CTEs.
-6. Never generate data-modifying statements.
-7. Return only SQL without explanations or Markdown.
+6. Never generate INSERT, UPDATE, DELETE, DROP, ALTER, TRUNCATE, or other data-modifying statements.
+7. If the user's request asks to modify, insert, update, delete, or destroy database data, DO NOT generate SQL.
+8. For unsafe or data-modifying requests, return exactly: UNSAFE_REQUEST
+9. For valid read-only requests, return only SQL without explanations or Markdown.
+
+OUTPUT:
 
 SQL QUERY:
 """

@@ -39,6 +39,18 @@ def process_question(question: str) -> dict:
         print("\n[1] Generating SQL...")
 
         generated_sql = generate_sql(question)
+        if generated_sql.strip() == "UNSAFE_REQUEST":
+            return {
+                "success": False,
+                "question": question,
+                "generated_sql": None,
+                "validated_sql": None,
+                "columns": [],
+                "rows": [],
+                "row_count": 0,
+                "truncated": False,
+                "message": "Request rejected: Only read-only database queries are allowed."
+            }
 
         if not generated_sql or not generated_sql.strip():
             return {
